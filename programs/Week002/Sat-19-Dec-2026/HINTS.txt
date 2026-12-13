@@ -1,0 +1,23 @@
+HINTS for Sat-19-Dec-2026
+============================================================
+
+PY2.6.1  (pause at Dave Gray 3:57:14, after: Scope: local, global, nonlocal)
+WAP with a global variable total_fine = 0 and a function add_fine(amount) that adds to it using the global keyword. Write a function library() with a local variable books = 0 and an inner function issue() that increases books using nonlocal; library() calls issue() twice and prints books. Call add_fine(50), add_fine(20) and library(), then print total_fine.
+
+Logic: global reaches the module's variable; nonlocal reaches the enclosing function's variable.
+total_fine = 0
+def add_fine(amount): global total_fine ; total_fine += amount
+def library(): books = 0 ; def issue(): nonlocal books ; books += 1 ; issue() ; issue() ; print(books)
+Syntax: global, nonlocal, nested function.
+
+------------------------------------------------------------
+
+PY2.6.2  (pause at Dave Gray 4:16:16, after: Closures)
+WAP with a function make_counter() that has a local count = 0 and returns an inner function which increases count with nonlocal and returns it. Make two counters c1 and c2, call c1 three times and c2 once and print the results to show that each keeps its own count. Write make_multiplier(n) that returns an inner function multiplying its argument by n and print double(7) and triple(7).
+
+Logic: the inner function remembers the variables of the function that made it.
+def make_counter(): count = 0 ; def counter(): nonlocal count ; count += 1 ; return count ; return counter
+c1 = make_counter() ; c2 = make_counter() ; print(c1(), c1(), c1(), c2())
+def make_multiplier(n): def multiply(x): return x * n ; return multiply
+double = make_multiplier(2) ; triple = make_multiplier(3) ; print(double(7), triple(7))
+Syntax: closure, inner function returned from a function, nonlocal.

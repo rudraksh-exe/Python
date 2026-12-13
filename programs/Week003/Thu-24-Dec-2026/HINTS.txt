@@ -1,0 +1,23 @@
+HINTS for Thu-24-Dec-2026
+============================================================
+
+PY3.4.1  (pause at recluze 0:33:17, after: Testing 2)
+WAP with a function safe_divide(a, b) that returns None and logs an error when b is 0, otherwise logs the result at INFO level. Send the log to a file with logging.basicConfig, then write one unittest TestCase and one pytest test function that check 10 / 2 and a division by zero.
+
+Logic: log, then test the returned values.
+import logging ; logging.basicConfig(filename='app.log', level=logging.INFO)
+logging.info(...) ; logging.error(...)
+class TestDivide(unittest.TestCase): def test_ok(self): self.assertEqual(safe_divide(10, 2), 5)
+def test_zero(): assert safe_divide(1, 0) is None   # pytest
+Syntax: logging levels, unittest TestCase, pytest assert.
+
+------------------------------------------------------------
+
+PY3.4.2  (pause at recluze 1:04:47, after: Generators Case Study)
+WAP with a generator squares(n) that yields the first n squares one by one, a generator that reads a text file line by line and yields only the lines containing 'error', and a short demo that a list copied with = changes together while copy.deepcopy does not.
+
+Logic: yield gives one value at a time and remembers where it stopped.
+def squares(n): for i in range(1, n + 1): yield i * i
+def errors(path): with open(path) as f: for line in f: if 'error' in line: yield line
+import copy ; b = a ; c = copy.deepcopy(a) ; change a and print b and c
+Syntax: yield, generators in for, open, copy.deepcopy.

@@ -1,0 +1,21 @@
+HINTS for Sun-20-Dec-2026
+============================================================
+
+PY2.7.1  (pause at Dave Gray 4:38:59, after: f-Strings and string formatting)
+WAP to print a bill for 'Notebook' (quantity 3, price 45.5) and 'Pen' (quantity 10, price 12.25): print each line with an f-string showing the name, quantity, price with 2 decimals and the amount with 2 decimals, then print the total and the 18% GST with 2 decimals. Print the total once more with str.format() and once with the % operator.
+
+Logic: put the values in {} inside an f-string; :.2f gives 2 decimals.
+print(f'{name} {qty} {price:.2f} {qty * price:.2f}')
+total = 3 * 45.5 + 10 * 12.25 ; print(f'Total {total:.2f} GST {total * 0.18:.2f}')
+print('Total {:.2f}'.format(total)) ; print('Total %.2f' % total)
+Syntax: f-string, :.2f, str.format(), % formatting.
+
+------------------------------------------------------------
+
+PY2.7.2  (pause at Dave Gray 4:56:31, after: Modules: import, your own module, name check)
+WAP to make a module ops.py with add(a, b) and multiply(a, b), and a main.py in the same folder that imports them (import ops, then from ops import add) and prints the results. In ops.py add a test print guarded with if __name__ == '__main__'; it must not run when main.py imports it.
+
+Logic: every .py file is a module; __name__ is '__main__' only when the file is run directly.
+ops.py: def add(a, b): return a + b ; def multiply(a, b): return a * b ; if __name__ == '__main__': print(add(2, 3))
+main.py: import ops ; from ops import add ; print(ops.multiply(4, 5), add(4, 5))
+Syntax: import, from ... import, own module, __name__.

@@ -1,0 +1,21 @@
+HINTS for Sun-27-Dec-2026
+============================================================
+
+PY3.7.1  (pause at recluze 2:49:48, after: Plotting Case Study)
+WAP to read a CSV file dues.csv (month, amount collected) and draw a line chart of the amount collected for each month and a bar chart of the same data with matplotlib, with titles and axis labels.
+
+Logic: read the rows into two lists, then plot.
+import csv ; import matplotlib.pyplot as plt
+with open('dues.csv') as f: reader = csv.reader(f) ; for row in reader: months.append(row[0]) ; amounts.append(int(row[1]))
+plt.plot(months, amounts) ; plt.title(...) ; plt.xlabel(...) ; plt.show() ; plt.bar(months, amounts)
+Syntax: csv, matplotlib plot / bar / title / labels.
+
+------------------------------------------------------------
+
+PY3.7.2  (pause at recluze 3:09:52, after: Regexp Extractions)
+WAP with regular expressions: validate an email id and a 10-digit Indian mobile number (starting 6-9), and extract every date written as dd-mm-yyyy from a paragraph of text with groups, printing the day, month and year of each.
+
+Logic: compile each pattern once, use match for validation and findall / finditer for extraction.
+import re ; email = re.compile(r'^[\w.]+@[\w.]+\.[a-z]+$') ; phone = re.compile(r'^[6-9]\d{9}$')
+date = re.compile(r'(\d{2})-(\d{2})-(\d{4})') ; for m in date.finditer(text): print(m.group(1), m.group(2), m.group(3))
+Syntax: re.compile, match, finditer, groups.

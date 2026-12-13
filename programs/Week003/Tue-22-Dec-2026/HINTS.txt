@@ -1,0 +1,24 @@
+HINTS for Tue-22-Dec-2026
+============================================================
+
+PY3.2.1  (pause at Dave Gray 6:24:13, after: Exceptions: try, except, raise, custom errors)
+WAP with a custom exception class LimitExceeded(Exception) and a function pay(amount) that raises it when the amount is above 10000. Call pay() inside try, handle LimitExceeded with except, and print a message in else and in finally. Also catch a ZeroDivisionError raised by 100 / count with count = 0.
+
+Logic: raise the custom error inside the function, catch it where the function is called.
+class LimitExceeded(Exception): pass
+def pay(amount): if amount > 10000: raise LimitExceeded('limit') ; print('paid', amount)
+try: pay(15000) except LimitExceeded as e: print('limit') else: print('ok') finally: print('done')
+try: print(100 / count) except ZeroDivisionError: print('count is 0')
+Syntax: class MyError(Exception), raise, try / except / else / finally.
+
+------------------------------------------------------------
+
+PY3.2.2  (pause at Dave Gray 6:53:59, after: OOP project: bank accounts)
+WAP with a class Rectangle (length, breadth, method area() returning length * breadth) and a class Box that extends Rectangle, takes a height as well (use super().__init__) and overrides area() to return the surface area 2 * (l*b + b*h + l*h). Print the area of Rectangle(4, 5) and of Box(4, 5, 3).
+Twin of Java 1_1_10 (Rectangle/Box overriding).
+
+Logic: the same method name in the child replaces the parent's.
+class Rectangle: def __init__(self, length, breadth): self.length = length ; self.breadth = breadth ; def area(self): return self.length * self.breadth
+class Box(Rectangle): def __init__(self, length, breadth, height): super().__init__(length, breadth) ; self.height = height
+def area(self): return 2 * (self.length * self.breadth + self.breadth * self.height + self.length * self.height)
+Syntax: method overriding, super().__init__.

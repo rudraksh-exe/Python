@@ -1,0 +1,24 @@
+HINTS for Wed-23-Dec-2026
+============================================================
+
+PY3.3.1  (pause at Dave Gray 7:24:07, after: Virtual environments and pip: requests)
+WAP that installs requests in the virtual environment (pip install requests), then calls requests.get on 'https://api.github.com/users/octocat', converts the reply with .json() and prints the user's name, the number of public repos and the followers using dictionary keys.
+
+Logic: the reply is JSON text; .json() turns it into a dictionary.
+import requests
+reply = requests.get('https://api.github.com/users/octocat')
+data = reply.json()
+print(data['name'], data['public_repos'], data['followers'])
+Syntax: pip install, import requests, requests.get, .json(), dictionary keys.
+
+------------------------------------------------------------
+
+PY3.3.2  (pause at Dave Gray 7:46:00, after: File operations: open, read, write, append, delete)
+WAP to write the names Dave, Jane, Eddie and Jimmy to names.txt (one per line, mode 'w'), append the name Asha with mode 'a', read the file and print each line in a for loop, and close the file each time. Then check with os.path.exists whether names.txt exists and delete it with os.remove, otherwise print 'no such file'.
+
+Logic: open with a mode, work with the file object, then close it.
+f = open('names.txt', 'w') ; f.write('Dave\nJane\nEddie\nJimmy\n') ; f.close()
+f = open('names.txt', 'a') ; f.write('Asha\n') ; f.close()
+f = open('names.txt') ; for line in f: print(line) ; f.close()
+import os ; if os.path.exists('names.txt'): os.remove('names.txt') ; else: print('no such file')
+Syntax: open(name, mode), write, for line in f, close, os.path.exists, os.remove.

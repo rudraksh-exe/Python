@@ -1,0 +1,23 @@
+HINTS for Mon-14-Dec-2026
+============================================================
+
+PY2.1.1  (pause at Dave Gray 0:43:12, after: Operators: arithmetic, comparison, logical, ternary)
+WAP to find the area and perimeter of a rectangle with length 12.5 and breadth 8: print the area, the perimeter, the whole-number part of the area (//), the remainder (%) when the area is divided by 7, and 2 ** 5.
+Twin of Java 1_1_1 (area): same idea, numbers instead of overloaded methods.
+
+Logic: store the numbers in variables, then print each result.
+length = 12.5 ; breadth = 8 ; area = length * breadth ; perimeter = 2 * (length + breadth)
+print(area, perimeter) ; print(area // 7, area % 7, 2 ** 5)
+Syntax: / gives a float, // gives the floor, % gives the remainder, ** is the power.
+
+------------------------------------------------------------
+
+PY2.1.2  (pause at Dave Gray 1:10:48, after: Strings: methods, indexes and slices)
+WAP to build an email id from the first name 'Rudraksh', the surname 'Mehta' and the college 'tcet': first name in lower case, a dot, the first letter of the surname in lower case, then '@' + college + '.edu'. Print the email id, its length, the first 4 letters of the first name (slice), the last letter of the surname (index -1), and whether the email id starts with 'rudraksh' and ends with '.edu'. Print the college in upper case, centred in 20 characters filled with '='.
+Twin of Java 1_1_4 (email id): there it was charAt and StringBuffer, here use indexing, slicing and string methods.
+
+Logic: build the email id with + and then test it with string methods.
+first = firstname.lower() ; email = first + '.' + surname[0].lower() + '@' + college + '.edu'
+print(email, len(email), first[:4], surname[-1], email.startswith('rudraksh'), email.endswith('.edu'))
+print(college.upper().center(20, '='))
+Syntax: lower(), upper(), center(), startswith(), endswith(), len(), indexing [0] and [-1], slicing [:4], + joins strings.

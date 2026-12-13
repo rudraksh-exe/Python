@@ -1,0 +1,34 @@
+HINTS for Sat-26-Dec-2026
+============================================================
+
+PY3.6.1  (pause at recluze 1:54:08, after: Multithreading)
+WAP with two threads: one prints the even numbers up to 10 and the other the odd numbers up to 10; start both, wait for both with join() and print 'done' at the end.
+
+Logic: each thread runs its own function.
+import threading
+t1 = threading.Thread(target=evens) ; t2 = threading.Thread(target=odds)
+t1.start() ; t2.start() ; t1.join() ; t2.join() ; print('done')
+Syntax: threading.Thread(target=...), start, join.
+
+------------------------------------------------------------
+
+PY3.6.2  (pause at recluze 2:18:43, after: AsyncIO)
+WAP that pretends to download 3 files using three threads (time.sleep for the delay), protects a shared counter of finished downloads with a Lock, and then does the same with three asyncio coroutines run together with asyncio.gather. Print the time taken in each case.
+
+Logic: threads need a lock around the shared counter; asyncio uses await asyncio.sleep.
+lock = threading.Lock() ; with lock: done += 1
+async def download(n): await asyncio.sleep(1) ; print(n)
+async def main(): await asyncio.gather(download(1), download(2), download(3)) ; asyncio.run(main())
+Syntax: threading.Lock, async def, await, asyncio.gather, asyncio.run.
+
+------------------------------------------------------------
+
+PY3.6.3  (pause at recluze 2:38:01, after: Reduce and Filter)
+WAP with a list of sales dictionaries [{'item': 'pen', 'amount': 120}, ...] of at least 6 records: keep sales above 1000 with filter, add 18% GST to each with map and find the grand total with reduce.
+Same idea as Y12 with dictionaries.
+
+Logic: apply the functions to the dictionaries' values.
+big = list(filter(lambda s: s['amount'] > 1000, sales))
+withgst = list(map(lambda s: s['amount'] * 1.18, big))
+total = reduce(lambda a, b: a + b, withgst)
+Syntax: map / filter / reduce on a list of dicts.

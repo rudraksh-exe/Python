@@ -1,0 +1,36 @@
+HINTS for Mon-21-Dec-2026
+============================================================
+
+PY3.1.1  (pause at Dave Gray 5:53:30, after: Lambda and higher-order functions: map, filter, reduce)
+WAP to take the price list [450, 1200, 799, 2500, 300]: apply a 10% discount to every price with map and lambda, keep the discounted prices of 500 or more with filter, and find their total with reduce.
+
+Logic: map -> filter -> reduce.
+from functools import reduce
+discounted = list(map(lambda p: p * 0.9, prices))
+expensive = list(filter(lambda p: p >= 500, discounted))
+total = reduce(lambda a, b: a + b, expensive)
+Syntax: lambda, map, filter, reduce.
+
+------------------------------------------------------------
+
+PY3.1.2  (pause at Dave Gray 6:12:28, after: Classes and objects: init, methods, inheritance, super)
+WAP with a class BankAccount having the owner and balance set in __init__ and methods deposit(amount) and withdraw(amount) (no withdrawal beyond the balance). Create two accounts, deposit 500 in one, withdraw 200 from the other and print both owners and balances.
+Twin of Java 1_1_5 (BankAccount).
+
+Logic: self holds each object's own data.
+class BankAccount: def __init__(self, owner, balance): self.owner = owner ; self.balance = balance
+def deposit(self, amount): self.balance += amount
+def withdraw(self, amount): if amount <= self.balance: self.balance -= amount
+a = BankAccount('Asha', 1000) ; a.deposit(500) ; print(a.owner, a.balance)
+Syntax: class, __init__, self, methods, objects.
+
+------------------------------------------------------------
+
+PY3.1.3  (pause at Dave Gray 6:12:28, after: Classes and objects: init, methods, inheritance, super)
+WAP with three classes in a multilevel chain: Learner (roll number, name), Marks(Learner) (marks of two subjects) and Result(Marks) (total and class). Use super().__init__ at each level and print the result of one learner.
+Twin of Java 1_1_8 and 1_1_9 (inheritance with super).
+
+Logic: each child passes the parent's values up with super().__init__(...).
+class Marks(Learner): def __init__(self, roll, name, m1, m2): super().__init__(roll, name) ; self.m1 = m1 ; self.m2 = m2
+class Result(Marks): def show(self): total = self.m1 + self.m2 ; print(self.name, total)
+Syntax: inheritance, super().__init__, methods in a child class.
