@@ -1,0 +1,23 @@
+HINTS for 23-12
+============================================================
+
+P1  (pause at Patrick Loeber 2:42:20, after: Logging)
+WAP with a function safe_divide(a, b) that logs an ERROR message and returns None when b is 0, otherwise logs the result at INFO level and returns it. Set the level and message format with logging.basicConfig, and also send the messages to a file app.log with a FileHandler. Call it with (10, 2), (5, 0) and (9, 3).
+
+Logic: the logger decides the level; handlers decide where messages go.
+import logging ; logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
+logger = logging.getLogger(__name__) ; logger.addHandler(logging.FileHandler('app.log'))
+if b == 0: logger.error('b is 0') ; return None
+Syntax: basicConfig, levels, getLogger, FileHandler.
+
+------------------------------------------------------------
+
+P2  (pause at Patrick Loeber 2:59:42, after: JSON)
+WAP to convert a booking dictionary (name, phone, crop, quintals, slot) to JSON text with json.dumps using indent=4 and sort_keys=True, write it to booking.json with json.dump inside with open, read it back with json.load and print the slot. Then convert a Booking object to JSON with json.dumps and a default function that returns the object's fields as a dictionary.
+
+Logic: dumps / loads work with text, dump / load work with files.
+import json ; print(json.dumps(booking, indent=4, sort_keys=True))
+with open('booking.json', 'w') as f: json.dump(booking, f)
+with open('booking.json') as f: data = json.load(f) ; print(data['slot'])
+def encode(o): return {'name': o.name, 'slot': o.slot} ; json.dumps(b, default=encode)
+Syntax: dumps, dump, load, default encoder.

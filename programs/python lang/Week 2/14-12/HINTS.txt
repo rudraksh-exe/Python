@@ -1,0 +1,22 @@
+HINTS for 14-12
+============================================================
+
+P1  (pause at Mosh 0:48:33, after: String Methods)
+WAP to build a college email id from the first name 'Rudraksh', the surname 'Mehta' and the college 'tcet': the first name in lower case, a dot, the first letter of the surname in lower case, then '@' + college + '.edu'. Print it with a formatted string, then print its length, the first 4 letters of the first name, the position of '@' (find), whether 'tcet' is in it (in), and the email with 'tcet' replaced by 'vit' in upper case.
+
+Logic: build the email from pieces with +, then call string methods on it.
+email = first.lower() + '.' + surname[0].lower() + '@' + college + '.edu'
+print(f'Email: {email}') ; print(len(email), first[0:4], email.find('@'), 'tcet' in email)
+print(email.replace('tcet', 'vit').upper())
+Syntax: index [0], slice [0:4], f-string, lower, upper, find, replace, in, len.
+
+------------------------------------------------------------
+
+P2  (pause at Mosh 0:55:04, after: Operator Precedence)
+WAP to find the area and perimeter of a rectangle with length 12.5 and breadth 8: print the area, the perimeter, the whole-number part of the area (//), the remainder (%) when the area is divided by 7, and 2 ** 5.
+Twin of Java 1_1_1 (area): same idea, numbers instead of overloaded methods.
+
+Logic: store the numbers in variables, then print each result.
+length = 12.5 ; breadth = 8 ; area = length * breadth ; perimeter = 2 * (length + breadth)
+print(area, perimeter) ; print(area // 7, area % 7, 2 ** 5)
+Syntax: / gives a float, // gives the floor, % gives the remainder, ** is the power.

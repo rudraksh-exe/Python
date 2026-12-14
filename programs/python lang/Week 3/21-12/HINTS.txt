@@ -1,0 +1,24 @@
+HINTS for 21-12
+============================================================
+
+P1  (pause at Patrick Loeber 1:22:50, after: Strings and formatting)
+WAP to print a bill for 'Notebook' (quantity 3, price 45.5) and 'Pen' (quantity 10, price 12.25): print each line with an f-string showing the name, quantity, price with 2 decimals and the amount with 2 decimals, then print the total and the 18% GST with 2 decimals. Print the total once more with str.format() and once with the % operator.
+
+Logic: put the values in {} inside an f-string; :.2f gives 2 decimals.
+print(f'{name} {qty} {price:.2f} {qty * price:.2f}')
+total = 3 * 45.5 + 10 * 12.25 ; print(f'Total {total:.2f} GST {total * 0.18:.2f}')
+print('Total {:.2f}'.format(total)) ; print('Total %.2f' % total)
+Syntax: f-string, :.2f, str.format(), % formatting.
+
+------------------------------------------------------------
+
+P2  (pause at Patrick Loeber 1:36:43, after: Collections)
+WAP with the collections module: count the crops in the arrivals list ['soybean', 'tur', 'soybean', 'wheat', 'soybean', 'tur'] with Counter and print the most common one, store a lot as a namedtuple Lot(id, farmer, quintals), group farmers by village with a defaultdict(list), and keep a truck queue in a deque: add trucks at the end, add an urgent truck at the front with appendleft and serve trucks with popleft.
+
+Logic: each collection type solves one common job.
+from collections import Counter, namedtuple, defaultdict, deque
+print(Counter(arrivals).most_common(1))
+Lot = namedtuple('Lot', 'id, farmer, quintals') ; lot = Lot('L-0412', 'Ramesh', 28.1)
+villages = defaultdict(list) ; villages['Latur'].append('Ramesh')
+q = deque() ; q.append('MH24-1'); q.appendleft('MH24-9') ; q.popleft()
+Syntax: Counter, most_common, namedtuple, defaultdict, deque.

@@ -1,0 +1,21 @@
+HINTS for 15-12
+============================================================
+
+P1  (pause at Mosh 0:58:17, after: Math Functions)
+WAP for 47 items packed 12 to a carton: print the cartons needed (math.ceil) and the full cartons (math.floor). Round a bill of 1234.5678 to a whole number with round(), and print the difference between the expected weight 2810 kg and the measured weight 2795.5 kg as a positive number with abs().
+
+Logic: import math once, then call its functions with the dot operator.
+import math ; print(math.ceil(47 / 12), math.floor(47 / 12))
+print(round(1234.5678)) ; print(abs(2795.5 - 2810))
+Syntax: import math, math.ceil, math.floor, round, abs.
+
+------------------------------------------------------------
+
+P2  (pause at Mosh 1:20:43, after: Weight Converter Program)
+WAP to read the marks of three subjects out of 100 with input() and int(), find the total and percentage and print the grade (75 and above Distinction, 60 to 74 First Class, 40 to 59 Pass, below 40 Fail) with if, elif and else. Print 'Promoted' only if every subject is 35 or more and the percentage is 40 or more (use and), else 'Detained'. Show the result with an f-string.
+
+Logic: convert each input with int(), check the highest grade limit first.
+m1 = int(input('Marks 1: ')) ; total = m1 + m2 + m3 ; percentage = total / 3
+if percentage >= 75: grade = 'Distinction' elif percentage >= 60: ... else: grade = 'Fail'
+if m1 >= 35 and m2 >= 35 and m3 >= 35 and percentage >= 40: print('Promoted') else: print('Detained')
+Syntax: input, int, if / elif / else, comparison and logical operators, f-string.

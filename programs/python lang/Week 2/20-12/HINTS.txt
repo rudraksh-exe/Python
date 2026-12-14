@@ -1,0 +1,23 @@
+HINTS for 20-12
+============================================================
+
+P1  (pause at Patrick Loeber 0:16:30, after: Lists: slicing, copies, comprehensions)
+WAP with the weighbridge readings [6420, 3610, 5890, 3420, 7010, 4120]: make a real copy of the list with list() and show that b = a does not copy (change b and print a), print the first three readings with a slice and all readings reversed with [::-1], and make two new lists with list comprehensions: the readings above 5000, and every reading in quintals (divided by 100).
+
+Logic: = makes a second name for the same list; list() makes a new list.
+readings = [...] ; same = readings ; copy = list(readings) ; same.append(0) ; print(readings)
+print(readings[:3], readings[::-1])
+heavy = [r for r in readings if r > 5000] ; quintals = [r / 100 for r in readings]
+Syntax: slicing with a step, list(), list comprehension with if.
+
+------------------------------------------------------------
+
+P2  (pause at Patrick Loeber 0:58:44, after: Sets: union, intersection, difference)
+WAP to keep the roll numbers present on day 1 {1, 2, 3, 5, 8} and on day 2 {2, 3, 5, 9} as sets: print who came on at least one day (union), who came on both days (copy day 1 with set() and use intersection_update), who came on exactly one day (copy day 1 again and use symmetric_difference_update), check with in whether roll 8 came on day 2, add a late roll 10 to day 2 with add() and print the length of day 2.
+
+Logic: a set keeps no duplicates; the set methods compare two sets.
+day1 = {1, 2, 3, 5, 8} ; day2 = {2, 3, 5, 9} ; print(day1.union(day2))
+both = set(day1) ; both.intersection_update(day2) ; print(both)
+one = set(day1) ; one.symmetric_difference_update(day2) ; print(one)
+print(8 in day2) ; day2.add(10) ; print(len(day2))
+Syntax: set literal, set(), union, intersection_update, symmetric_difference_update, in, add, len.

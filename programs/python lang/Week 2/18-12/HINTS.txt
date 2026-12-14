@@ -1,0 +1,33 @@
+HINTS for 18-12
+============================================================
+
+P1  (pause at Mosh 3:14:41, after: Constructors)
+WAP with a class BankAccount having the owner and balance set in __init__ and methods deposit(amount) and withdraw(amount) (no withdrawal beyond the balance, print 'Insufficient balance' instead). Create two accounts, deposit 500 in one, try to withdraw 5000 from the other and print both owners and balances.
+
+Logic: self holds each object's own data.
+class BankAccount: def __init__(self, owner, balance): self.owner = owner ; self.balance = balance
+def deposit(self, amount): self.balance += amount
+def withdraw(self, amount): if amount <= self.balance: self.balance -= amount
+a = BankAccount('Asha', 1000) ; a.deposit(500) ; print(a.owner, a.balance)
+Syntax: class, __init__, self, methods, objects.
+
+------------------------------------------------------------
+
+P2  (pause at Mosh 3:19:33, after: Inheritance)
+WAP with a class Vehicle that has methods start() and stop(), a class Car(Vehicle) with its own method park() and a class Truck(Vehicle) with its own method unload(). Create one Car and one Truck and call both the inherited methods and each class's own method.
+
+Logic: the child class gets every method of the parent without writing it again.
+class Vehicle: def start(self): print('Starting') ; def stop(self): print('Stopping')
+class Truck(Vehicle): def unload(self): print('Unloading')
+t = Truck() ; t.start() ; t.unload() ; t.stop()
+Syntax: class Child(Parent), inherited methods, own methods.
+
+------------------------------------------------------------
+
+P3  (pause at Mosh 3:30:12, after: Modules)
+WAP to make a module converter.py with the functions kg_to_quintal(kg) and quintal_to_kg(quintal), and an app.py in the same project that imports it twice: once with import converter and once with from converter import kg_to_quintal. Convert 2810 kg to quintals and 28.1 quintals to kg and print both.
+
+Logic: every .py file is a module; import it by its file name without .py.
+converter.py: def kg_to_quintal(kg): return kg / 100 ; def quintal_to_kg(quintal): return quintal * 100
+app.py: import converter ; print(converter.quintal_to_kg(28.1)) ; from converter import kg_to_quintal ; print(kg_to_quintal(2810))
+Syntax: import, from ... import, your own module.

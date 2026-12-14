@@ -1,0 +1,33 @@
+HINTS for 17-12
+============================================================
+
+P1  (pause at Mosh 2:30:31, after: Emoji Converter)
+WAP to keep the marks of three students in a dictionary {'Asha': 78, 'Ravi': 92, 'Meena': 65}: print Ravi's marks with brackets, change Asha's to 81, add Kiran with 70, then read a name with input() and print the marks or 'Not found' using get(). Then read a 4-digit OTP as text and print it in words (1 -> One, 2 -> Two ...) using a dictionary of digits and a for loop over the OTP.
+
+Logic: get(key, default) never crashes for a missing key.
+marks = {'Asha': 78, 'Ravi': 92, 'Meena': 65} ; print(marks['Ravi']) ; marks['Asha'] = 81 ; marks['Kiran'] = 70
+print(marks.get(input('Name: '), 'Not found'))
+digits = {'1': 'One', '2': 'Two', ...} ; output = '' ; for ch in otp: output += digits.get(ch, '!') + ' '
+Syntax: dictionary, [], get with a default, adding a key, for over a string.
+
+------------------------------------------------------------
+
+P2  (pause at Mosh 2:53:42, after: Creating a Reusable Function)
+WAP with a function bill(price, quantity, gst) that returns the amount to pay including GST, and a function grade(percentage) that returns 'Distinction', 'First Class', 'Pass' or 'Fail'. Call bill once with positional arguments and once with keyword arguments in a different order, call grade for three percentages, and print every result.
+
+Logic: return sends the answer back to the caller, so the function can be reused.
+def bill(price, quantity, gst): return price * quantity * (1 + gst / 100)
+print(bill(250, 3, 18)) ; print(bill(gst=5, quantity=3, price=250))
+def grade(percentage): if percentage >= 75: return 'Distinction' ...
+Syntax: def, parameters, keyword arguments, return.
+
+------------------------------------------------------------
+
+P3  (pause at Mosh 2:59:14, after: Exceptions)
+WAP to read the total marks and the number of subjects with input() and int(), and print the average. If the user types text instead of a number print 'Invalid number', and if the number of subjects is 0 print 'Subjects cannot be 0', using try with two except blocks.
+
+Logic: put the risky lines inside try; each except catches one kind of error.
+try: total = int(input('Total: ')) ; subjects = int(input('Subjects: ')) ; print(total / subjects)
+except ValueError: print('Invalid number')
+except ZeroDivisionError: print('Subjects cannot be 0')
+Syntax: try, except ValueError, except ZeroDivisionError.

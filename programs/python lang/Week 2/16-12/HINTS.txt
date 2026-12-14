@@ -1,0 +1,31 @@
+HINTS for 16-12
+============================================================
+
+P1  (pause at Mosh 1:55:50, after: Nested Loops)
+WAP to read a number n and print: (1) the sum of its digits using a while loop, (2) its multiplication table up to 10 using a for loop with range, (3) the first prime number greater than n, using a while loop, a for loop inside it, a True/False flag and break.
+
+Logic: (1) while n > 0: add n % 10, then n = n // 10. (2) for i in range(1, 11): print(n * i). (3) candidate = n + 1 ; while True: is_prime = True ; for d in range(2, candidate): if candidate % d == 0: is_prime = False ; if is_prime: print(candidate) and break ; else candidate += 1
+Syntax: while, for ... in range, nested loops, booleans, break.
+
+------------------------------------------------------------
+
+P2  (pause at Mosh 2:13:25, after: List Methods)
+WAP to keep the marks [78, 92, 65, 92, 88] in a list: append 70, insert 85 at the start, remove 65, print whether 100 is in the list, how many times 92 appears and the index of the first 92. Sort the list, reverse it, find the highest mark with a for loop (no max), and make a new list without duplicates using a for loop and not in.
+
+Logic: list methods change the list; a loop builds the answers.
+marks.append(70) ; marks.insert(0, 85) ; marks.remove(65) ; print(100 in marks, marks.count(92), marks.index(92))
+marks.sort() ; marks.reverse()
+highest = marks[0] ; for m in marks: if m > highest: highest = m
+unique = [] ; for m in marks: if m not in unique: unique.append(m)
+Syntax: append, insert, remove, in, count, index, sort, reverse, for over a list.
+
+------------------------------------------------------------
+
+P3  (pause at Mosh 2:18:21, after: Unpacking)
+WAP to store the points (2, 3) and (8, 11) as two tuples, unpack them into x1, y1 and x2, y2, find the distance between them as ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5, then swap the two points with one unpacking line and print the distance again to show it does not change.
+
+Logic: unpacking copies each tuple item into its own variable.
+p1 = (2, 3) ; p2 = (8, 11) ; x1, y1 = p1 ; x2, y2 = p2
+distance = ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5
+p1, p2 = p2, p1 ; unpack again and print the distance
+Syntax: tuple, unpacking, ** 0.5 for the square root.

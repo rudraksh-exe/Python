@@ -1,0 +1,22 @@
+HINTS for 26-12
+============================================================
+
+P1  (pause at Patrick Loeber 4:53:26, after: Multiprocessing)
+WAP that squares the numbers 1 to 10 with multiprocessing.Pool and map, and also starts 4 Process objects that each print the square of one number, with all the code inside if __name__ == '__main__'.
+
+Logic: each process has its own memory, so results come back through map.
+from multiprocessing import Pool, Process ; def square(x): return x * x
+if __name__ == '__main__': with Pool() as pool: print(pool.map(square, range(1, 11)))
+p = Process(target=show, args=(3,)) ; p.start() ; p.join()
+Syntax: Pool, map, Process, start, join, __name__ check.
+
+------------------------------------------------------------
+
+P2  (pause at Patrick Loeber 5:17:28, after: Function Arguments)
+WAP with a function average(*scores) that returns the average of any number of scores, a function profile(name, **details) that prints the name and every other key and value passed, and a function book(crop, *, quintals) whose quintals must be passed by keyword. Keep a global variable bookings = 0 that book() increases with the global keyword. Call each and print bookings at the end.
+
+Logic: *scores arrives as a tuple, **details as a dictionary; a bare * forces keyword arguments after it.
+def average(*scores): return sum(scores) / len(scores)
+def profile(name, **details): for key, value in details.items(): print(key, value)
+def book(crop, *, quintals): global bookings ; bookings += 1
+Syntax: *args, **kwargs, keyword-only arguments, global.

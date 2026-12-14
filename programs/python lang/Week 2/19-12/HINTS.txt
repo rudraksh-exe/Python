@@ -1,0 +1,32 @@
+HINTS for 19-12
+============================================================
+
+P1  (pause at Mosh 3:44:37, after: Generating Random Values)
+WAP to make a 4-digit gate OTP with random.randint, pick a random unloading bay from the list ['Bay 1', 'Bay 2', 'Bay 3', 'Bay 4'] with random.choice, and print three OTPs and bays using a for loop with range(3).
+
+Logic: each call to randint or choice gives a new random value.
+import random ; bays = ['Bay 1', 'Bay 2', 'Bay 3', 'Bay 4']
+for i in range(3): otp = random.randint(1000, 9999) ; print(otp, random.choice(bays))
+Syntax: import random, randint, choice.
+
+------------------------------------------------------------
+
+P2  (pause at Mosh 3:50:47, after: Working with Directories)
+WAP with pathlib: create a folder named reports if it does not exist (exists, mkdir), print every .py file in the current project folder using glob, and then remove the reports folder with rmdir.
+
+Logic: a Path object points to a file or folder; its methods check or change it.
+from pathlib import Path ; path = Path('reports') ; if not path.exists(): path.mkdir()
+for file in Path().glob('*.py'): print(file)
+path.rmdir()
+Syntax: from pathlib import Path, exists, mkdir, glob, rmdir.
+
+------------------------------------------------------------
+
+P3  (pause at Mosh 4:10:18, after: Project: Automation with Python (spreadsheets))
+WAP using openpyxl (installed with pip) to open farmers.xlsx (farmer name in column A and quintals in column B, starting from row 2), write in column C the value at 4892 rupees per quintal, add a heading 'Value' in C1, print the total value of all lots and save the result as farmers_value.xlsx.
+
+Logic: loop over the rows by number and read or write cells.
+import openpyxl as xl ; wb = xl.load_workbook('farmers.xlsx') ; sheet = wb['Sheet1']
+for row in range(2, sheet.max_row + 1): cell = sheet.cell(row, 2) ; value = cell.value * 4892 ; sheet.cell(row, 3).value = value ; total += value
+wb.save('farmers_value.xlsx')
+Syntax: pip install openpyxl, load_workbook, sheet.cell, max_row, save.

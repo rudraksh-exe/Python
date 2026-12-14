@@ -1,0 +1,21 @@
+HINTS for 24-12
+============================================================
+
+P1  (pause at Patrick Loeber 3:14:23, after: Random Numbers)
+WAP to make a 6-digit OTP with secrets.randbelow, pick a random slot from a list with random.choice, shuffle a list of truck numbers with random.shuffle, take 2 random trucks with random.sample, and show that random.seed(1) makes random.randint give the same values on every run.
+
+Logic: random is predictable (fine for tests), secrets is for passwords and OTPs.
+import random, secrets ; otp = secrets.randbelow(900000) + 100000
+random.shuffle(trucks) ; print(random.sample(trucks, 2))
+random.seed(1) ; print(random.randint(1, 100)) ; random.seed(1) ; print(random.randint(1, 100))
+Syntax: secrets.randbelow, choice, shuffle, sample, seed.
+
+------------------------------------------------------------
+
+P2  (pause at Patrick Loeber 3:35:32, after: Decorators)
+WAP with a memoize decorator that stores results in a dictionary, use it on a recursive fibonacci(n) and print fibonacci(35) quickly, and a logger decorator (using functools.wraps) that prints the function name and its arguments before every call to a function add(a, b).
+
+Logic: the decorator wraps the function and keeps a dict cache inside it.
+def memoize(func): cache = {} ; def wrapper(n): if n not in cache: cache[n] = func(n) ; return cache[n] ; return wrapper
+@memoize above fibonacci ; in logger use @functools.wraps(func) on the wrapper and print(func.__name__, args)
+Syntax: decorator, inner function, @, functools.wraps, *args.

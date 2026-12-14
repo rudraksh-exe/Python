@@ -1,0 +1,22 @@
+HINTS for 25-12
+============================================================
+
+P1  (pause at Patrick Loeber 3:53:29, after: Generators)
+WAP with a generator squares(n) that yields the first n squares one by one, a generator fib(limit) that yields the Fibonacci numbers up to limit, print sum(squares(10)) and the Fibonacci numbers up to 100, and compare sys.getsizeof of a list comprehension and a generator expression of the squares of 1,000,000 numbers.
+
+Logic: a generator yields one value at a time instead of building the whole list.
+def squares(n): for i in range(n): yield i * i
+def fib(limit): a, b = 0, 1 ; while a <= limit: yield a ; a, b = b, a + b
+import sys ; print(sys.getsizeof([i * i for i in range(1000000)]), sys.getsizeof((i * i for i in range(1000000))))
+Syntax: yield, generator expression, sys.getsizeof.
+
+------------------------------------------------------------
+
+P2  (pause at Patrick Loeber 4:31:05, after: Multithreading)
+WAP that pretends to download 3 files using three threads (time.sleep for the delay), protects a shared counter of finished downloads with a Lock (with lock:), waits for all of them with join() and prints the count. Then put 10 truck numbers into a queue.Queue and let 2 daemon worker threads take them out and print 'weighing <truck>' until the queue is empty, using task_done() and q.join().
+
+Logic: threads share memory, so the lock lets only one thread change the counter at a time.
+from threading import Thread, Lock ; lock = Lock() ; with lock: count += 1
+t = Thread(target=download, args=('a.zip',)) ; t.start() ; t.join()
+from queue import Queue ; q = Queue() ; def worker(): while True: truck = q.get() ; print('weighing', truck) ; q.task_done()
+Syntax: Thread, start, join, Lock, Queue, daemon, task_done.
